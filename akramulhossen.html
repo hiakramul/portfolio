@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Akramul Hossen | Sr. Executive - HR & Payroll</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        palette1: '#d6f2f1', // Lightest Cyan/Mint
+                        palette2: '#9ad9d6', // Soft Teal
+                        palette3: '#63b5b4', // Medium Teal
+                        palette4: '#3a9291', // Deep Slate Teal
+                        palette5: '#227c7c', // Rich Dark Teal
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Variable Mapping for Theme Transition */
+        :root {
+            --bg-primary: #fafdfc;
+            --bg-secondary: #f0f7f5;
+            --text-primary: #12211b;
+            --text-secondary: #4a6157;
+            --border-color: #dbeae5;
+            --card-bg: #ffffff;
+            --ambient-opacity: 0.12;
+            --card-shadow: 0 10px 30px -10px rgba(99, 181, 180, 0.12);
+        }
+
+        .dark {
+            --bg-primary: #050907;
+            --bg-secondary: #0c120f;
+            --text-primary: #ecf5f2;
+            --text-secondary: #8da59c;
+            --border-color: #1a2a22;
+            --card-bg: #0c120f;
+            --ambient-opacity: 0.05;
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+            overflow-x: hidden;
+        }
+
+        /* Abstract Floating Ambient Orbs */
+        @keyframes rotateOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -40px) scale(1.05); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        .animate-orb {
+            animation: rotateOrb 14s ease-in-out infinite;
+        }
+
+        /* Spotlight Hover Card Physics */
+        .interactive-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: border-color 0.4s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s, background-color 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(400px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(154, 217, 214, 0.15), transparent 60%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 1;
+        }
+        .interactive-card:hover::before {
+            opacity: 1;
+        }
+        .interactive-card:hover {
+            border-color: #63b5b4;
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(99, 181, 180, 0.2);
+        }
+
+        /* Multi-Gradient Name Card Styling using the Payroll Palette */
+        .payroll-palette-card {
+            background: linear-gradient(135deg, #227c7c 0%, #3a9291 35%, #63b5b4 70%, #9ad9d6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .payroll-palette-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 30%, rgba(34, 124, 124, 0.8));
+            z-index: 1;
+        }
+
+        .tab-active {
+            background-color: #63b5b4;
+            color: #ffffff;
+        }
+
+        .dial-svg {
+            transform: rotate(-90deg);
+        }
+        .dial-circle {
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-palette2 selection:text-[#12211b]">
+
+    <!-- Decorative Motion Orbs -->
+    <div class="fixed top-[-15%] left-[-15%] w-[60vw] h-[60vw] rounded-full bg-palette1 blur-[140px] pointer-events-none z-0 animate-orb" style="opacity: var(--ambient-opacity);"></div>
+    <div class="fixed bottom-[-15%] right-[-15%] w-[50vw] h-[50vw] rounded-full bg-palette2 blur-[130px] pointer-events-none z-0 animate-orb" style="animation-delay: -3s; opacity: var(--ambient-opacity);"></div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#fafdfc]/70 dark:bg-[#050907]/70 backdrop-blur-md border-b theme-transition" style="border-color: var(--border-color);">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-lg bg-palette1/40 dark:bg-palette5/10 border border-palette2 flex items-center justify-center text-palette5 dark:text-palette2">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-tight block text-sm">AKRAMUL HOSSEN</span>
+                    <span class="text-[10px] text-palette5 dark:text-palette2 tracking-widest block uppercase font-bold">HR & Payroll Professional</span>
+                </div>
+            </a>
+            
+            <div class="flex items-center gap-6">
+                <nav class="hidden lg:flex items-center gap-8 text-xs tracking-wider uppercase font-bold" style="color: var(--text-secondary);">
+                    <a href="#about" class="hover:text-palette5 dark:hover:text-palette2 transition-colors">Overview</a>
+                    <a href="#experience" class="hover:text-palette5 dark:hover:text-palette2 transition-colors">Experience & JDs</a>
+                    <a href="#publications" class="hover:text-palette5 dark:hover:text-palette2 transition-colors">Research</a>
+                    <a href="#interests" class="hover:text-palette5 dark:hover:text-palette2 transition-colors">Interests</a>
+                    <a href="#expertise" class="hover:text-palette5 dark:hover:text-palette2 transition-colors">Skills</a>
+                </nav>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="w-11 h-11 rounded-xl flex items-center justify-center border hover:bg-palette1/25 transition-all text-palette4 dark:text-palette2" style="border-color: var(--border-color);">
+                    <i id="theme-icon" data-lucide="sun" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-20">
+        
+        <!-- Hero Section -->
+        <section id="about" class="min-h-[80vh] flex items-center px-6 relative max-w-7xl mx-auto py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+                <!-- Left Details -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-palette1/60 dark:bg-palette5/20 border border-palette2 text-palette5 dark:text-palette1 text-xs font-bold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-palette5 dark:bg-palette1 animate-pulse"></span>
+                        Sr. Executive — HR & Payroll
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                        Operational Precision <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-palette5 via-palette4 to-palette3">In Compensation systems</span>
+                    </h1>
+                    
+                    <p class="text-base md:text-lg max-w-xl leading-relaxed font-medium" style="color: var(--text-secondary);">
+                        Managing end-to-end salary structures, corporate compliance policies, and automated HRIS interfaces for <strong class="text-palette5 dark:text-palette2">The Premium Homes Limited</strong>. 
+                    </p>
+
+                    <!-- Contact & CTA Actions -->
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#experience" class="px-6 py-3.5 rounded-lg bg-palette5 text-white hover:bg-palette4 transition-all font-bold flex items-center gap-2 text-sm shadow-md shadow-palette2/25">
+                            Analyze Professional History
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/helloakramul" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-lg bg-white dark:bg-surface border border-palette2 text-palette5 dark:text-palette2 hover:bg-palette1/20 transition-all font-semibold flex items-center gap-2 text-sm" style="border-color: var(--border-color);">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-[#0077b5]"></i>
+                            LinkedIn Profile
+                        </a>
+                    </div>
+
+                    <!-- Clean Quick Contacts -->
+                    <div class="pt-6 border-t max-w-xl" style="border-color: var(--border-color);">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4 text-sm font-medium" style="color: var(--text-secondary);">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="mail" class="w-4 h-4 text-palette4"></i>
+                                <a href="mailto:akramulhossen.hr@gmail.com" class="hover:text-palette5 transition-colors">akramulhossen.hr@gmail.com</a>
+                            </div>
+                            <div class="hidden sm:block text-slate-300">|</div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-palette4"></i>
+                                <span>Mirpur, Dhaka</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (The Payroll Palette Corporate Name Card) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-80 h-96 rounded-2xl payroll-palette-card shadow-2xl p-8 flex flex-col justify-between text-white group cursor-pointer transition-transform duration-500 hover:scale-[1.02] hover:shadow-palette2/30">
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="text-[10px] uppercase tracking-widest font-mono font-bold text-palette1/80">Corporate Access Card</span>
+                            <div class="w-3 h-3 rounded-full bg-[#fafdfc] animate-pulse"></div>
+                        </div>
+                        
+                        <div class="relative z-10 space-y-6 my-auto pt-10">
+                            <div class="space-y-1">
+                                <h2 class="text-2xl font-extrabold tracking-tight">Md Akramul Hossen</h2>
+                                <p class="text-xs font-semibold text-palette1">The Premium Homes Limited</p>
+                            </div>
+                            
+                            <div class="h-[1px] w-full bg-palette1/30"></div>
+                            
+                            <div class="grid grid-cols-2 gap-4 text-left">
+                                <div>
+                                    <span class="block text-[8px] uppercase tracking-wider text-palette1/70 font-bold">Designation</span>
+                                    <span class="text-[11px] font-bold text-white block">Sr. Executive - HR</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[8px] uppercase tracking-wider text-palette1/70 font-bold">Primary Focus</span>
+                                    <span class="text-[11px] font-bold text-white block">Payroll systems</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 flex items-center justify-between border-t border-palette1/20 pt-4 text-[9px] font-mono text-palette1/80">
+                            <span>ID Code: #01-A-01</span>
+                            <span>COMPLIANCE STATUS: VERIFIED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chronological Timeline Section with Detailed Job Descriptions -->
+        <section id="experience" class="py-24 px-6 border-t bg-palette1/10 theme-transition" style="border-color: var(--border-color);">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+                    <div>
+                        <span class="text-xs text-palette5 dark:text-palette2 font-bold uppercase tracking-widest">Performance History</span>
+                        <h2 class="text-3xl font-extrabold mt-2">Professional Experience & Detailed JDs</h2>
+                    </div>
+                    
+                    <!-- Switching Toggles -->
+                    <div class="inline-flex p-1 bg-white dark:bg-surface rounded-xl border theme-transition" style="border-color: var(--border-color);">
+                        <button onclick="toggleSection('work-timeline', 'edu-timeline', this)" class="px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-all tab-active">
+                            Experience JDs
+                        </button>
+                        <button onclick="toggleSection('edu-timeline', 'work-timeline', this)" class="px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase text-slate-400 hover:text-slate-800 dark:hover:text-white transition-all">
+                            Education history
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Career Timeline -->
+                <div id="work-timeline" class="space-y-12">
+                    
+                    <!-- Position 1: Current Role (May 2026 - Present) -->
+                    <div class="relative pl-8 border-l-2 border-palette3 space-y-4">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-4 border-[#fafdfc] dark:border-[#050907] bg-palette5"></div>
+                        
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-2xl font-extrabold">Sr. Executive — HR & Payroll</h3>
+                                <p class="text-sm text-palette5 dark:text-palette2 font-semibold">The Premium Homes Limited</p>
+                            </div>
+                            <span class="px-3 py-1 text-[10px] font-mono font-bold rounded bg-palette1/60 dark:bg-palette5/20 text-palette5 dark:text-palette1 border border-palette2">May 2026 — Present</span>
+                        </div>
+
+                        <!-- Systemized JD list for Current Role -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 text-xs">
+                            <div class="p-5 rounded-xl interactive-card">
+                                <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                                    <i data-lucide="calculator" class="w-4 h-4 text-palette4"></i> Payroll Management
+                                </h4>
+                                <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 font-medium list-disc list-inside">
+                                    <li>Executed end-to-end payroll configurations with absolute balance reconciliation.</li>
+                                    <li>Monitored individual tax structures, incremental payouts, and compliance files.</li>
+                                    <li>Managed statutory deductions, bank clearance schedules, and administrative reporting.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-5 rounded-xl interactive-card">
+                                <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                                    <i data-lucide="laptop" class="w-4 h-4 text-palette4"></i> HRIS Optimization
+                                </h4>
+                                <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 font-medium list-disc list-inside">
+                                    <li>Optimized cloud-based Human Resource Information Systems (HRIS) tracking.</li>
+                                    <li>Structured real-time leaves, biometric tracking, shifts, and overtime calculations.</li>
+                                    <li>Standardized database procedures for employee lifecycle transitions.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-5 rounded-xl interactive-card">
+                                <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                                    <i data-lucide="settings" class="w-4 h-4 text-palette4"></i> ERP Processing
+                                </h4>
+                                <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 font-medium list-disc list-inside">
+                                    <li>Verified operational purchase log items inside central financial ERP platforms.</li>
+                                    <li>Reconciled cost distributions to maintain alignment with yearly budgets.</li>
+                                    <li>Automated recurring documentation pathways for multi-tier approvals.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-5 rounded-xl interactive-card">
+                                <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                                    <i data-lucide="shield-alert" class="w-4 h-4 text-palette4"></i> Compliance & Auditing
+                                </h4>
+                                <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 font-medium list-disc list-inside">
+                                    <li>Prepared detailed internal file audit tracks to confirm statutory alignment.</li>
+                                    <li>Reviewed national labor-law guidelines inside the company framework.</li>
+                                    <li>Organized external financial audit support and reporting pipelines.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Position 2: Aesthetic Eurasia (Aug 2024 - Apr 2026) -->
+                    <div class="relative pl-8 border-l-2 border-palette3 space-y-4">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-4 border-[#fafdfc] dark:border-[#050907] bg-slate-400"></div>
+                        
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-xl font-bold">Executive — HR & ADMIN</h3>
+                                <p class="text-sm text-palette5 dark:text-palette2 font-semibold">Aesthetic Eurasia</p>
+                            </div>
+                            <span class="px-3 py-1 text-[10px] font-mono font-bold rounded bg-white dark:bg-surface border border-palette2 text-slate-500" style="border-color: var(--border-color);">Aug 2024 — Apr 2026</span>
+                        </div>
+
+                        <!-- Systemized JD list for Aesthetic Eurasia -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-xs">
+                            <div class="p-5 rounded-xl interactive-card">
+                                <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                                    <i data-lucide="coins" class="w-4 h-4 text-palette4"></i> Compensation & Cash Incentives
+                                </h4>
+                                <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 font-medium list-disc list-inside">
+                                    <li>Oversaw payroll processes and calculated complex company-wide incentive payout files.</li>
+                                    <li>Managed strategic administrative operations for Export Cash Incentives tracking.</li>
+                                    <li>Achieved 100% accuracy metrics in payroll operations and financial payouts.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-5 rounded-xl interactive-card">
+                                <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                                    <i data-lucide="clipboard-list" class="w-4 h-4 text-palette4"></i> Lifecycle & Operations
+                                </h4>
+                                <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 font-medium list-disc list-inside">
+                                    <li>Streamlined employee onboards, shifts, documentation files, and offboards.</li>
+                                    <li>Configured biometric systems via Rumy Access Management configurations.</li>
+                                    <li>Drafted monthly analytical HR progress reports for senior administrative leadership.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Position 3: Modhumoti Bank (Aug 2023 - Nov 2023) -->
+                    <div class="relative pl-8 border-l-2 border-palette3 space-y-4">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-4 border-[#fafdfc] dark:border-[#050907] bg-slate-300"></div>
+                        
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-xl font-bold">Admin Intern</h3>
+                                <p class="text-sm text-slate-500 font-semibold">Modhumoti Bank PLC</p>
+                            </div>
+                            <span class="px-3 py-1 text-[10px] font-mono font-bold rounded bg-white dark:bg-surface border border-palette2 text-slate-500" style="border-color: var(--border-color);">Aug 2023 — Nov 2023</span>
+                        </div>
+
+                        <!-- Systemized JD list for Modhumoti Bank -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-xs">
+                            <div class="p-5 rounded-xl interactive-card">
+                                <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                                    <i data-lucide="shopping-bag" class="w-4 h-4 text-palette4"></i> Procurement Coordination
+                                </h4>
+                                <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 font-medium list-disc list-inside">
+                                    <li>Facilitated procurement workflows by issuing official bank orders to vendors.</li>
+                                    <li>Managed coordination processes for business cards generation.</li>
+                                    <li>Audited daily financial requisition paperwork for ledger precision on banking systems.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-5 rounded-xl interactive-card">
+                                <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                                    <i data-lucide="truck" class="w-4 h-4 text-palette4"></i> Logistics Support
+                                </h4>
+                                <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 font-medium list-disc list-inside">
+                                    <li>Monitored daily automotive fuel tracking sheets and expense databases in MMBPLC ERP.</li>
+                                    <li>Maintained administrative equipment requisition logs cleanly.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Academic Timeline -->
+                <div id="edu-timeline" class="space-y-12 hidden">
+                    <div class="relative pl-8 border-l-2 border-palette3 space-y-2">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-4 border-[#fafdfc] dark:border-[#050907] bg-palette5"></div>
+                        <span class="text-xs font-mono text-palette5 dark:text-palette2 font-bold">2022 — 2024</span>
+                        <h3 class="text-xl font-bold">Master of Business Administration (MBA)</h3>
+                        <p class="text-sm" style="color: var(--text-secondary);">Daffodil International University (DIU)</p>
+                        <p class="text-xs text-palette5 dark:text-palette2 font-bold">Major: Human Resources Management | CGPA: 3.73</p>
+                    </div>
+
+                    <div class="relative pl-8 border-l-2 border-palette3 space-y-2">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-4 border-[#fafdfc] dark:border-[#050907] bg-slate-400"></div>
+                        <span class="text-xs font-mono text-slate-500 font-bold">2017 — 2022</span>
+                        <h3 class="text-xl font-bold">Bachelor of Business Administration (BBA)</h3>
+                        <p class="text-sm" style="color: var(--text-secondary);">Bangladesh Army University of Science & Technology (BAUST)</p>
+                        <p class="text-xs text-palette5 dark:text-palette2 font-bold">Major: Management | CGPA: 3.23</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="p-5 rounded-xl bg-white dark:bg-surface border border-borderGray" style="border-color: var(--border-color);">
+                            <span class="text-xs font-mono text-slate-400 block">Class of 2017</span>
+                            <h4 class="font-bold mt-1">Higher Secondary Certificate (HSC)</h4>
+                            <p class="text-xs text-slate-500 font-semibold">Joypurhat Shahid Zia College</p>
+                            <span class="inline-block mt-2 px-2.5 py-0.5 rounded text-[11px] font-bold bg-palette1/40 text-palette5">GPA: 4.08 (Science)</span>
+                        </div>
+                        <div class="p-5 rounded-xl bg-white dark:bg-surface border border-borderGray" style="border-color: var(--border-color);">
+                            <span class="text-xs font-mono text-slate-400 block">Class of 2015</span>
+                            <h4 class="font-bold mt-1">Secondary School Certificate (SSC/Dakhil)</h4>
+                            <p class="text-xs text-slate-500 font-semibold">Panchbibi Balighata Alim Madrasha</p>
+                            <span class="inline-block mt-2 px-2.5 py-0.5 rounded text-[11px] font-bold bg-palette1/40 text-palette5">GPA: 3.17 (Science)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Slide-Based Research Graphic Component -->
+        <section id="publications" class="py-24 px-6 border-t" style="border-color: var(--border-color);">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+                    <div>
+                        <span class="text-xs text-palette5 dark:text-palette2 font-bold uppercase tracking-widest font-mono">Academic Focus</span>
+                        <h2 class="text-3xl font-extrabold mt-2">Analytical Publications Slider</h2>
+                    </div>
+                    
+                    <!-- Slide Navigation -->
+                    <div class="flex gap-3">
+                        <button onclick="slidePrev()" class="w-12 h-12 rounded-xl border flex items-center justify-center text-palette4 hover:bg-palette1/20 transition-all" style="border-color: var(--border-color);">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="slideNext()" class="w-12 h-12 rounded-xl border flex items-center justify-center text-palette4 hover:bg-palette1/20 transition-all" style="border-color: var(--border-color);">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sliding window layout -->
+                <div class="overflow-hidden relative w-full">
+                    <div id="slider-track" class="flex transition-transform duration-500 ease-in-out gap-6" style="transform: translateX(0px);">
+                        
+                        <!-- Slide 1 -->
+                        <div class="min-w-full md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] shrink-0 interactive-card p-6 rounded-2xl flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="w-10 h-10 rounded-lg bg-palette1/40 flex items-center justify-center text-palette5">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[#12211b] dark:text-white">
+                                    Improving organizational performance through Strategic Human Resource Management
+                                </h3>
+                                <p class="text-xs leading-relaxed font-medium" style="color: var(--text-secondary);">
+                                    Evaluating performance integrations that link day-to-day operations with enterprise targets.
+                                </p>
+                            </div>
+                            <div class="pt-6 border-t mt-6 flex items-center justify-between" style="border-color: var(--border-color);">
+                                <span class="text-[10px] uppercase tracking-wider text-palette5 dark:text-palette2 font-bold">Strategic HRM</span>
+                                <span class="text-xs text-slate-400 font-semibold">Research Paper</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="min-w-full md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] shrink-0 interactive-card p-6 rounded-2xl flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="w-10 h-10 rounded-lg bg-palette1/40 flex items-center justify-center text-palette5">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[#12211b] dark:text-white">
+                                    Organization Development Intervention (ODI) can raise the productivity of an organization
+                                </h3>
+                                <p class="text-xs leading-relaxed font-medium" style="color: var(--text-secondary);">
+                                    Research focusing on structural diagnostics and operational updates inside workplace systems.
+                                </p>
+                            </div>
+                            <div class="pt-6 border-t mt-6 flex items-center justify-between" style="border-color: var(--border-color);">
+                                <span class="text-[10px] uppercase tracking-wider text-palette5 dark:text-palette2 font-bold">Organization Dev</span>
+                                <span class="text-xs text-slate-400 font-semibold">Research Paper</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="min-w-full md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] shrink-0 interactive-card p-6 rounded-2xl flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="w-10 h-10 rounded-lg bg-palette1/40 flex items-center justify-center text-palette5">
+                                    <i data-lucide="landmark" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[#12211b] dark:text-white">
+                                    An Analysis of Training and Development Process of Modhumoti Bank Limited
+                                </h3>
+                                <p class="text-xs leading-relaxed font-medium" style="color: var(--text-secondary);">
+                                    A structured evaluation of program effectiveness, assessment setups, and procedural checks.
+                                </p>
+                            </div>
+                            <div class="pt-6 border-t mt-6 flex items-center justify-between" style="border-color: var(--border-color);">
+                                <span class="text-[10px] uppercase tracking-wider text-palette5 dark:text-palette2 font-bold">Case Study</span>
+                                <span class="text-xs text-slate-400 font-semibold">Training Review</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Interest Segment (Motion dial cards) -->
+        <section id="interests" class="py-24 px-6 border-t bg-palette1/5 theme-transition" style="border-color: var(--border-color);">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-16">
+                    <span class="text-xs text-palette5 dark:text-palette2 font-bold uppercase tracking-widest">Personal Direction</span>
+                    <h2 class="text-3xl font-extrabold mt-2">Core Sectors of Interest</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Interest 1 -->
+                    <div class="interactive-card p-6 rounded-2xl flex flex-col items-center text-center space-y-4" onmouseenter="animateDial('dial-1', 95)" onmouseleave="resetDial('dial-1')">
+                        <div class="relative w-24 h-24">
+                            <svg class="w-full h-full dial-svg">
+                                <circle cx="48" cy="48" r="40" class="stroke-slate-200 dark:stroke-slate-800" stroke-width="6" fill="transparent"/>
+                                <circle id="dial-1" cx="48" cy="48" r="40" class="stroke-palette3 dial-circle" stroke-width="6" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-palette5 dark:text-palette2 font-extrabold text-sm">
+                                95%
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-sm">Human Resources</h4>
+                    </div>
+
+                    <!-- Interest 2 -->
+                    <div class="interactive-card p-6 rounded-2xl flex flex-col items-center text-center space-y-4" onmouseenter="animateDial('dial-2', 90)" onmouseleave="resetDial('dial-2')">
+                        <div class="relative w-24 h-24">
+                            <svg class="w-full h-full dial-svg">
+                                <circle cx="48" cy="48" r="40" class="stroke-slate-200 dark:stroke-slate-800" stroke-width="6" fill="transparent"/>
+                                <circle id="dial-2" cx="48" cy="48" r="40" class="stroke-palette3 dial-circle" stroke-width="6" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-palette5 dark:text-palette2 font-extrabold text-sm">
+                                90%
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-sm">Payroll Management</h4>
+                    </div>
+
+                    <!-- Interest 3 -->
+                    <div class="interactive-card p-6 rounded-2xl flex flex-col items-center text-center space-y-4" onmouseenter="animateDial('dial-3', 85)" onmouseleave="resetDial('dial-3')">
+                        <div class="relative w-24 h-24">
+                            <svg class="w-full h-full dial-svg">
+                                <circle cx="48" cy="48" r="40" class="stroke-slate-200 dark:stroke-slate-800" stroke-width="6" fill="transparent"/>
+                                <circle id="dial-3" cx="48" cy="48" r="40" class="stroke-palette3 dial-circle" stroke-width="6" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-palette5 dark:text-palette2 font-extrabold text-sm">
+                                85%
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-sm">Knowledge Management</h4>
+                    </div>
+
+                    <!-- Interest 4 -->
+                    <div class="interactive-card p-6 rounded-2xl flex flex-col items-center text-center space-y-4" onmouseenter="animateDial('dial-4', 80)" onmouseleave="resetDial('dial-4')">
+                        <div class="relative w-24 h-24">
+                            <svg class="w-full h-full dial-svg">
+                                <circle cx="48" cy="48" r="40" class="stroke-slate-200 dark:stroke-slate-800" stroke-width="6" fill="transparent"/>
+                                <circle id="dial-4" cx="48" cy="48" r="40" class="stroke-palette3 dial-circle" stroke-width="6" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center text-palette5 dark:text-palette2 font-extrabold text-sm">
+                                80%
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-sm">Taxation</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Expertise & Skills Grid -->
+        <section id="expertise" class="py-24 px-6 border-t" style="border-color: var(--border-color);">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <!-- Left Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs text-palette5 dark:text-palette2 font-bold uppercase tracking-widest">Competence</span>
+                    <h2 class="text-3xl font-extrabold">Professional Expertise & Tools</h2>
+                    <p class="text-sm leading-relaxed font-medium" style="color: var(--text-secondary);">
+                        Comprehensive technical background matching active corporate administration demands.
+                    </p>
+                </div>
+
+                <!-- Right Details -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Core Skills</h4>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-lg bg-white dark:bg-surface border text-slate-700 dark:text-slate-300 hover:border-palette3 hover:text-palette5 dark:hover:text-palette2 transition-colors text-xs font-semibold" style="border-color: var(--border-color);">MS Office Proficiency</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-white dark:bg-surface border text-slate-700 dark:text-slate-300 hover:border-palette3 hover:text-palette5 dark:hover:text-palette2 transition-colors text-xs font-semibold" style="border-color: var(--border-color);">HRIS Database Systems</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-white dark:bg-surface border text-slate-700 dark:text-slate-300 hover:border-palette3 hover:text-palette5 dark:hover:text-palette2 transition-colors text-xs font-semibold" style="border-color: var(--border-color);">ERP Process Optimization</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-white dark:bg-surface border text-slate-700 dark:text-slate-300 hover:border-palette3 hover:text-palette5 dark:hover:text-palette2 transition-colors text-xs font-semibold" style="border-color: var(--border-color);">Labor Law Compliance</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Certifications</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-white dark:bg-surface border hover:border-palette3 transition-all" style="border-color: var(--border-color);">
+                                <span class="text-[10px] uppercase tracking-wider text-palette5 dark:text-palette2 font-bold">LinkedIn Learning</span>
+                                <h5 class="font-bold text-sm mt-0.5">Strategic Human Resources</h5>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-surface border hover:border-palette3 transition-all" style="border-color: var(--border-color);">
+                                <span class="text-[10px] uppercase tracking-wider text-palette5 dark:text-palette2 font-bold">Great Learning</span>
+                                <h5 class="font-bold text-sm mt-0.5">Payroll Management</h5>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-surface border hover:border-palette3 transition-all" style="border-color: var(--border-color);">
+                                <span class="text-[10px] uppercase tracking-wider text-palette5 dark:text-palette2 font-bold">Great Learning</span>
+                                <h5 class="font-bold text-sm mt-0.5">HRM — Strategy to Execution</h5>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-surface border hover:border-palette3 transition-all" style="border-color: var(--border-color);">
+                                <span class="text-[10px] uppercase tracking-wider text-palette5 dark:text-palette2 font-bold">Coursera</span>
+                                <h5 class="font-bold text-sm mt-0.5">Effective Compliance Program</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Communication Channel / Contact -->
+        <section id="contact" class="py-24 px-6 border-t bg-palette1/10" style="border-color: var(--border-color);">
+            <div class="max-w-4xl mx-auto text-center space-y-8">
+                <div class="w-16 h-16 rounded-full bg-palette1 border border-palette2 flex items-center justify-center text-palette5 mx-auto shadow-sm">
+                    <i data-lucide="send" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-3">
+                    <h2 class="text-3xl md:text-4xl font-extrabold">Initiate Inquiry</h2>
+                    <p class="max-w-lg mx-auto text-sm leading-relaxed font-semibold" style="color: var(--text-secondary);">
+                        Please reach out via email or LinkedIn connection for professional questions or systems alignment consultations.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                    <a href="mailto:akramulhossen.hr@gmail.com" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-palette5 text-white hover:bg-palette4 font-bold transition-all flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        Send Email
+                    </a>
+                    <a href="https://www.linkedin.com/in/helloakramul" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-surface border border-palette2 text-palette5 dark:text-palette2 hover:bg-palette1/20 transition-all font-semibold flex items-center justify-center gap-2 text-sm" style="border-color: var(--border-color);">
+                        <i data-lucide="linkedin" class="w-4 h-4 text-[#0077b5]"></i>
+                        LinkedIn Connect
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t py-12 text-center text-xs text-slate-400" style="border-color: var(--border-color);">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-semibold">
+            <p>&copy; <span id="current-year"></span> Md Akramul Hossen. All rights reserved.</p>
+            <p class="flex items-center gap-1 text-[11px]">
+                Built with modernized UI systems & palette colors.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Scripts -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Update current year dynamically
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Spotlight mouse tracker logic (creates real-time hover motion graphics effect)
+        const cards = document.querySelectorAll('.interactive-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Switch sections logic (Timeline toggle)
+        function toggleSection(visibleId, hiddenId, btn) {
+            document.getElementById(visibleId).classList.remove('hidden');
+            document.getElementById(hiddenId).classList.add('hidden');
+            
+            const siblingButtons = btn.parentElement.querySelectorAll('button');
+            siblingButtons.forEach(button => {
+                button.classList.remove('tab-active', 'text-[#12211b]');
+                button.classList.add('text-slate-400', 'hover:text-slate-800');
+            });
+            
+            btn.classList.add('tab-active');
+            btn.classList.remove('text-slate-400', 'hover:text-slate-800');
+        }
+
+        // Publications Slide-Based Graphic Logic
+        let slideIndex = 0;
+        function getSlideWidth() {
+            const track = document.getElementById('slider-track');
+            const card = track.children[0];
+            const cardWidth = card.getBoundingClientRect().width;
+            return cardWidth + 24; // Width + gap spacing
+        }
+
+        function slideNext() {
+            const track = document.getElementById('slider-track');
+            const totalSlides = track.children.length;
+            const containerWidth = track.parentElement.getBoundingClientRect().width;
+            const maxVisible = Math.floor(containerWidth / getSlideWidth());
+            
+            if (slideIndex < totalSlides - maxVisible) {
+                slideIndex++;
+            } else {
+                slideIndex = 0; // Infinite wrap
+            }
+            track.style.transform = `translateX(-${slideIndex * getSlideWidth()}px)`;
+        }
+
+        function slidePrev() {
+            const track = document.getElementById('slider-track');
+            if (slideIndex > 0) {
+                slideIndex--;
+            } else {
+                slideIndex = track.children.length - 1;
+            }
+            track.style.transform = `translateX(-${slideIndex * getSlideWidth()}px)`;
+        }
+
+        // Radial Dial Animations for Interests section
+        function animateDial(dialId, percentage) {
+            const dial = document.getElementById(dialId);
+            const radius = dial.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+            const offset = circumference - (percentage / 100) * circumference;
+            dial.style.strokeDashoffset = offset;
+        }
+
+        // Initialize Dials to empty on load
+        function resetDial(dialId) {
+            const dial = document.getElementById(dialId);
+            const radius = dial.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+            dial.style.strokeDashoffset = circumference;
+        }
+
+        const dialIds = ['dial-1', 'dial-2', 'dial-3', 'dial-4'];
+        dialIds.forEach(id => resetDial(id));
+
+        // Light/Dark Theme Switch System
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                themeIcon.setAttribute('data-lucide', 'moon');
+            } else {
+                themeIcon.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
